@@ -108,6 +108,88 @@ Flight::route('POST /reserver', fn () => page());
 Flight::route('POST /annuler/@id', fn () => page());
 
 
+
+
+
+
+
+Flight::route('POST /reserver', function () use ($pdo) {
+    $data = Flight::request()->data;
+    $bungalowId = (int) $data->bungalow_id;
+    $email = mb_strtolower(trim((string) $data->email));
+    $arrivee = (string) $data->arrivee;
+    $depart = (string) $data->depart;
+    $adultes = (int) $data->adultes;
+    $dateJour = date('Y-m-d');
+
+    if ($bungalowId <= 0 || $email === '' || $arrivee >= $depart || $adultes < 0) {
+        Flight::json(['ok' => false, 'erreur' => 'Paramètres invalides.'], 400);
+        return;
+    }
+
+    $nuits = Dates::listerNuits($arrivee, $depart);
+    $nbNuits = count($nuits);
+    $sousTotal = Tarif::calculerSousTotal($pdo, $bungalowId, $nuits);
+    $sejours = Fidelite::compterSejoursTermines($pdo, $email, $dateJour);
+    $net = Remise::appliquerRemise($sousTotal, $nbNuits, $sejours, $nuits);
+    $taxe = TaxeSejour::calculer($nbNuits, $adultes);
+    $acompte = Acompte::calculer($net, $arrivee, $dateJour);
+
+    $disponibilite = new Disponibilite($pdo);
+    $enTransaction = false;
+
+    try {
+        $pdo->exec('BEGIN IMMEDIATE');
+        $enTransaction = true;
+
+        $sql = 'SELECT id FROM bungalow WHERE id = :id';
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([':id' => $bungalowId]);
+        if ($stmt->fetchColumn() === false) {
+            $pdo->rollBack();
+            Flight::json(['ok' => false, 'erreur' => 'Bungalow introuvable.'], 404);
+            return;
+        }
+
+        if (!$disponibilite->estDisponible($bungalowId, $arrivee, $depart)) {
+            $pdo->rollBack();
+            Flight::json(['ok' => false, 'erreur' => 'Bungalow indisponible sur ces dates.'], 409);
+            return;
+        }
+
+        $sql = 'INSERT INTO reservation (id_bungalow, email, arrivee, depart, adultes, montant_net, taxe_sejour, montant_verse, statut) VALUES (:id_bungalow, :email, :arrivee, :depart, :adultes, :net, :taxe, :verse, \'CONFIRMEE\')';
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ':id_bungalow' => $bungalowId,
+            ':email' => $email,
+            ':arrivee' => $arrivee,
+            ':depart' => $depart,
+            ':adultes' => $adultes,
+            ':net' => $net,
+            ':taxe' => $taxe,
+            ':verse' => $acompte,
+        ]);
+
+        $id = (int) $pdo->lastInsertId();
+        $pdo->commit();
+        $enTransaction = false;
+
+        Flight::json([
+            'ok' => true,
+            'id' => $id,
+            'net' => $net,
+            'taxe_sejour' => $taxe,
+            'montant_verse' => $acompte,
+        ], 201);
+    } catch (Throwable $e) {
+        if ($enTransaction && $pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        Flight::json(['ok' => false, 'erreur' => 'Erreur lors de la réservation.'], 500);
+    }
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
