@@ -32,12 +32,15 @@ $s = $saisie;
 <header><strong>Bungalows de Nosy Be</strong> <span>— simulateur de réservation</span></header>
 <main>
 
-<?php if (!empty($message)):
-    foreach ($message as $error): ?>
-
-  <section class="annulee"><?= $error ?></section>
-<?php endforeach;
-endif; ?>
+<?php if (!empty($message)): ?>
+  <?php if (isset($message['texte'])): ?>
+    <section class="<?= $message['type'] === 'ok' ? 'ok' : 'erreur' ?>"><?= $e($message['texte']) ?></section>
+  <?php else: ?>
+    <?php foreach ($message as $error): ?>
+      <section class="erreur"><?= $e($error) ?></section>
+    <?php endforeach; ?>
+  <?php endif; ?>
+<?php endif; ?>
 
 <section>
   <h2>Demande de séjour</h2>

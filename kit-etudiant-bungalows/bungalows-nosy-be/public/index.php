@@ -1,10 +1,12 @@
 <?php
+
 declare(strict_types=1);
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -35,17 +37,24 @@ function demande(): void
     $d = Flight::request()->data;
     $date_arrive = (string) $d->arrivee;
     $date_depart = (string) $d->depart;
-    if (!dateValide($date_arrive)){
+    if (!dateValide($date_arrive)) {
         $erreurs[] = "La date de l'arrive est incorrecte";
     }
-    if (!dateValide($date_depart)){
+    if (!dateValide($date_depart)) {
         $erreurs[] = "La date de depart est incorrecte";
     }
-    if (jourDuFormulaire() > $date_arrive){
+    if (jourDuFormulaire() > $date_arrive) {
         $erreurs[] = "La date d' arrive ne doit pas anterieur a la date de Jour simuler";
     }
-    if ($date_arrive >= $date_depart){
+    if ($date_arrive >= $date_depart) {
         $erreurs[] = "La date d'arrivee doit etre superieur a celle du depart";
+    }
+    $messageR2 = null;
+    if ($erreurs === []) {
+        $dispo = new Disponibilite(Base::ouvrir());
+        $messageR2 = $dispo->estDisponible((int) $d->id_bungalow, $date_arrive, $date_depart)
+            ? ['type' => 'ok', 'texte' => 'Bungalow disponible.']
+            : ['type' => 'erreur', 'texte' => 'Bungalow indisponible sur cette période.'];
     }
     page([
         'saisie' => [
@@ -57,7 +66,7 @@ function demande(): void
             'adultes' => (int) $d->adultes,
             'enfants' => (int) $d->enfants,
         ],
-        'message' => $erreurs
+        'message' => $messageR2 ?? $erreurs
     ]);
 }
 
@@ -74,10 +83,10 @@ function jourDuFormulaire(): string
 }
 
 
-Flight::route('GET /', fn () => page());
-Flight::route('POST /devis', fn () => demande());
-Flight::route('POST /reserver', fn () => page());
-Flight::route('POST /annuler/@id', fn () => page());
+Flight::route('GET /', fn() => page());
+Flight::route('POST /devis', fn() => demande());
+Flight::route('POST /reserver', fn() => page());
+Flight::route('POST /annuler/@id', fn() => page());
 
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
