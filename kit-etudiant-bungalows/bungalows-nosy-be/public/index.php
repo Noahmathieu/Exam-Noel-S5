@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Bungalow;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -31,10 +32,16 @@ function page(array $extra = []): void
 /** Lit les champs du formulaire de demande de séjour. */
 function demande(): void
 {
+
     $erreurs = [];
     $d = Flight::request()->data;
+    $id_bungalow = (int) $d->id_bungalow;
     $date_arrive = (string) $d->arrivee;
     $date_depart = (string) $d->depart;
+    $adultes = (int) $d->adultes;
+    $enfants = (int) $d->enfants;
+
+
     if (!dateValide($date_arrive)){
         $erreurs[] = "La date de l'arrive est incorrecte";
     }
@@ -46,6 +53,13 @@ function demande(): void
     }
     if ($date_arrive >= $date_depart){
         $erreurs[] = "La date d'arrivee doit etre superieur a celle du depart";
+    }
+    $capacity = Bungalow::checkCapacity($id_bungalow);
+    $personneEnfants = (int)($enfants/2);
+    $totalPersonne = $adultes + $personneEnfants;
+
+    if ($totalPersonne > $capacity['capacite']){
+        $erreurs[] = "Les nombres de personnes sont superieur au capacite maximale du Bungalow";
     }
     page([
         'saisie' => [
