@@ -3,12 +3,14 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 final class Annulation
 {
-    public static function calculer(int $net,int $verse,string $arrivee,string $dateAnnulation): array {
+    public static function calculer(int $net, int $verse, string $arrivee, string $dateAnnulation, ?PDO $db = null): array {
         $joursAvantArrivee = Dates::ecartJours($dateAnnulation, $arrivee);
 
-        $saisonArrivee = Bungalow::saisonPrix($arrivee);
+        $saisonArrivee = Bungalow::saisonPrix($arrivee, $db);
         $hauteSaison = $saisonArrivee !== false && (int) $saisonArrivee['pourcentage'] === 150;
 
         if ($hauteSaison) {

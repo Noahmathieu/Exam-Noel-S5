@@ -23,8 +23,9 @@ final class Acompte
             return $net;
         }
 
-        $brut = ($net * self::TAUX_POURCENT) / 100;
-        $arrondi = (int) (ceil($brut / self::PAS_ARRONDI) * self::PAS_ARRONDI);
+        $diviseur = 100 * self::PAS_ARRONDI;
+        $arrondi = intdiv($net * self::TAUX_POURCENT + $diviseur - 1, $diviseur)
+            * self::PAS_ARRONDI;
 
         return min($arrondi, $net);
     }

@@ -1,6 +1,6 @@
-# Bungalows de Nosy Be : projet de départ
+# Bungalows de Nosy Be
 
-Projet de départ du TP Flight PHP. Les modifications à faire sont décrites dans `tp-etudiant.md`.
+Application de réservation Flight PHP/SQLite couvrant les niveaux 1 à 3 du TP : validation et disponibilité, devis détaillé, réservation transactionnelle et annulation.
 
 ## Démarrage
 
@@ -9,21 +9,26 @@ composer install
 php -S localhost:8000 -t public    # puis ouvrir http://localhost:8000
 ```
 
-La base SQLite `data/bungalows.sqlite` est créée au premier appel, à partir de `schema.sql` et `seed.sql`.
-Pour repartir de zéro : supprimer ce fichier.
+La base SQLite `data/bungalows.sqlite` est créée au premier appel à partir de `schema.sql` et `seed.sql`. Si elle existe déjà, l'application ajoute les tables et périodes saisonnières manquantes sans supprimer les réservations.
+
+Pour repartir sur les données de démonstration, sauvegarder puis supprimer `data/bungalows.sqlite` avant de relancer l'application.
 
 ## Contenu
 
 | Fichier | Rôle |
 |---|---|
-| `public/index.php` | Routes Flight : seule la page d'accueil existe |
-| `app/views/accueil.php` | Page unique |
-| `src/Base.php` | Connexion SQLite |
-| `src/Dates.php` | Petits outils de dates |
+| `public/index.php` | Routes `GET /`, `POST /devis`, `POST /reserver` et `POST /annuler/@id` |
+| `app/views/accueil.php` | Formulaire, devis, messages de retour et liste des réservations |
+| `src/Base.php` | Connexion et synchronisation additive de SQLite |
+| `src/Dates.php` | Validation et calcul des dates/nuits |
+| `src/Disponibilite.php` | Contrôle SQL des réservations et fermetures |
+| `src/Tarif.php`, `src/Remise.php`, `src/Fidelite.php` | Calcul du devis et des remises |
+| `src/TaxeSejour.php`, `src/Acompte.php` | Taxe et acompte |
+| `src/Annulation.php` | Pénalité d'annulation |
+| `concurrence.php` | Démonstration de la protection `BEGIN IMMEDIATE` |
 | `schema.sql`, `seed.sql` | Tables et données de démonstration |
-| `NOTES.md` | Notes du binôme, à compléter |
-| `journal/modele-journal.md` | Modèle du journal de bord individuel : à copier en `journal/journal-ETU<numéro>.md` |
-| `journal/modele-journal-ia.md` | Modèle du journal d'usage de l'IA individuel : à copier en `journal/journal-ia-ETU<numéro>.md` |
+| `NOTES.md` | Répartition, cas limites, décision d'annulation et réponses aux questions |
+| `journal/` | Journaux individuels de bord et d'usage de l'IA |
 
 ## Dépôt public
 

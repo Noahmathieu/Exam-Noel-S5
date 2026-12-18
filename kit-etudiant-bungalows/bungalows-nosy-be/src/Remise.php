@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 final class Remise
 {
     public static function appliquerRemiseLongueDuree(int $sousTotal, int $nbNuits): int
@@ -14,9 +16,10 @@ final class Remise
     public static function appliquerRemiseFidelite(
         int $sousTotal,
         int $sejoursTermines,
-        array $nuits
+        array $nuits,
+        ?PDO $db = null
     ): int {
-        return self::calculerRemise('fidelite', $sousTotal, self::pourcentageFidelite($sejoursTermines, $nuits))['net'];
+        return self::calculerRemise('fidelite', $sousTotal, self::pourcentageFidelite($sejoursTermines, $nuits, $db))['net'];
     }
 
 
@@ -24,11 +27,12 @@ final class Remise
         int $sousTotal,
         int $nbNuits,
         int $sejoursTermines,
-        array $nuits
+        array $nuits,
+        ?PDO $db = null
     ): array {
         return [
             'longue_duree' => self::calculerRemise('longue_duree', $sousTotal, self::pourcentageLongueDuree($nbNuits)),
-            'fidelite' => self::calculerRemise('fidelite', $sousTotal, self::pourcentageFidelite($sejoursTermines, $nuits)),
+            'fidelite' => self::calculerRemise('fidelite', $sousTotal, self::pourcentageFidelite($sejoursTermines, $nuits, $db)),
         ];
     }
 
@@ -37,9 +41,10 @@ final class Remise
         int $sousTotal,
         int $nbNuits,
         int $sejoursTermines,
-        array $nuits
+        array $nuits,
+        ?PDO $db = null
     ): array {
-        $remises = self::recupererRemises($sousTotal, $nbNuits, $sejoursTermines, $nuits);
+        $remises = self::recupererRemises($sousTotal, $nbNuits, $sejoursTermines, $nuits, $db);
         $longueDuree = $remises['longue_duree'];
         $fidelite = $remises['fidelite'];
 
@@ -59,9 +64,10 @@ final class Remise
         int $sousTotal,
         int $nbNuits,
         int $sejoursTermines,
-        array $nuits
+        array $nuits,
+        ?PDO $db = null
     ): int {
-        return self::comparerRemises($sousTotal, $nbNuits, $sejoursTermines, $nuits)['net'];
+        return self::comparerRemises($sousTotal, $nbNuits, $sejoursTermines, $nuits, $db)['net'];
     }
 
     private static function pourcentageLongueDuree(int $nbNuits): int
@@ -76,10 +82,10 @@ final class Remise
         return 0;
     }
 
-    private static function pourcentageFidelite(int $sejoursTermines, array $nuits): int
+    private static function pourcentageFidelite(int $sejoursTermines, array $nuits, ?PDO $db = null): int
     {
         foreach ($nuits as $nuit) {
-            if (Tarif::coefficientSaisonNuit($nuit) === 150) {
+            if (Tarif::coefficientSaisonNuit($nuit, $db) === 150) {
                 return 0;
             }
         }
@@ -105,7 +111,7 @@ final class Remise
             ];
         }
 
-        $remise = (int) round(($sousTotal * $pct) / 100, 0, PHP_ROUND_HALF_UP);
+        $remise = intdiv($sousTotal * $pct + 50, 100);
 
         return [
             'source' => $source,

@@ -18,18 +18,15 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 |18/12  |1 |Disponibilité (R2) |7f4f445 |Ylang 2/0 : occupé| |
+| 1 |18/12  |1 |Disponibilité (R2) |7f4f445 |Ylang 14→16 janv. : occupé ; 13→15 : occupé ; 16→18 : disponible ; fermeture Vanille : bloquée, bornes : disponibles| Vérifié directement sur SQLite en mémoire avec les données seed |
 | 2 |18/12 13:45 |2 |Remise de longue durée(R8) |827f9f9 | | |
 | 3 |18/12 14:14 |2 |Remise de fidélité(R9) |e78eb92 | | |
 | 4 |18/12 14:47 |2 |Les remises ne se cumulent pas(R10) |a53cade | | |
 | 5 |18/12 14:56 |2 |Taxe de séjour(R11) |b3599a1 | | |
-<<<<<<< Updated upstream
-| 5 |18/12 14:56 |2 |Acompte(R12) | | | |
-=======
 | 6 |18/12 15:20 |2 |Acompte(R12) | 143ddb6| | |
 | 7 |18/12 15:53 |3 |transaction(R15) |d2e86be | | |
+| 8 |18/12 16:38 |1–3 |Synchronisation des règles, routes et affichage || |
 
->>>>>>> Stashed changes
 
 
 ## Relectures croisées
@@ -46,6 +43,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` |7f4f445 |
+| 2 | `niveau-2` |143ddb6 |
+| 3 | `niveau-3` |ae56816 |

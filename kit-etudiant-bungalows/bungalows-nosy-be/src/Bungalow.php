@@ -2,24 +2,28 @@
 
 namespace Bungalows;
 
+use PDO;
+
 class Bungalow
 {
 
-    public static function getByid($id)
+    public static function getByid(int $id, ?PDO $db = null): array|false
     {
-        $db = Base::ouvrir();
-        $capacity = $db->query("SELECT * FROM bungalow WHERE id = '$id'");
-        return $capacity->fetch();
+        $db ??= Base::ouvrir();
+        $query = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
+        $query->execute([':id' => $id]);
+        return $query->fetch();
     }
-    public static function checkCapacity($id)
+    public static function checkCapacity(int $id, ?PDO $db = null): array|false
     {
-        $db = Base::ouvrir();
-        $capacity = $db->query("SELECT capacite FROM bungalow WHERE id = '$id'");
-        return $capacity->fetch();
+        $db ??= Base::ouvrir();
+        $query = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+        $query->execute([':id' => $id]);
+        return $query->fetch();
     }
-public static function saisonPrix(string $dateEntree): array|false
+public static function saisonPrix(string $dateEntree, ?PDO $db = null): array|false
 {
-    $db = Base::ouvrir();
+    $db ??= Base::ouvrir();
     $jourMois = substr($dateEntree, 5);
     $sql = "SELECT s.libelle AS saison, s.pourcentage
             FROM periode_saison ps

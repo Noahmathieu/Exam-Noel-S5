@@ -27,6 +27,10 @@ $s = $saisie;
   .annulee { color: #e32020;}
   .prix { color: #34e320;}
   details summary { cursor: pointer; }
+  .table-scroll { overflow-x: auto; }
+  .notice { border-left: 4px solid currentColor; }
+  .muted { color: #657087; }
+  @media (max-width: 700px) { main { padding: 12px; } form.grille { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -35,17 +39,13 @@ $s = $saisie;
 
 <?php if (!empty($message)): ?>
   <?php if (isset($message['texte'])): ?>
-    <section class="<?= $message['type'] === 'ok' ? 'ok' : 'erreur' ?>"><?= $e($message['texte']) ?></section>
+    <section class="notice <?= $message['type'] === 'ok' ? 'ok' : 'erreur' ?>" role="status"><?= $e($message['texte']) ?></section>
   <?php else: ?>
     <?php foreach ($message as $error): ?>
       <section class="erreur"><?= $e($error) ?></section>
     <?php endforeach; ?>
   <?php endif; ?>
 <?php endif; ?>
-<?php if (isset($prix_final)): ?>
-  <section class="prix">Prix final : <?= $ar($prix_final) ?> €</section>
-<?php endif; ?>
-
 <section>
   <h2>Demande de séjour</h2>
   <form method="post" action="/devis" class="grille">
@@ -78,19 +78,19 @@ $s = $saisie;
     </ul>
   <?php endif; ?>
   <?php if (!empty($resultat['lignes'])): ?>
-    <table>
+    <div class="table-scroll"><table>
       <?php foreach ($resultat['lignes'] as [$libelle, $valeur]): ?>
         <tr><td><?= $e($libelle) ?></td><td class="n"><?= is_int($valeur) ? $ar($valeur) : $e($valeur) ?></td></tr>
       <?php endforeach; ?>
-    </table>
+    </table></div>
   <?php endif; ?>
   <?php if (!empty($resultat['detail'])): ?>
     <details><summary>Détail nuit par nuit</summary>
-      <table>
+      <div class="table-scroll"><table>
         <?php foreach ($resultat['detail'] as [$nuit, $prix]): ?>
           <tr><td><?= $e($nuit) ?></td><td class="n"><?= $ar($prix) ?></td></tr>
         <?php endforeach; ?>
-      </table>
+      </table></div>
     </details>
   <?php endif; ?>
   <?php if (!empty($resultat['reservable'])): ?>
@@ -107,20 +107,26 @@ $s = $saisie;
 
 <section>
   <h2>Réservations</h2>
-  <table>
-    <tr><th>N°</th><th>Bungalow</th><th>Client</th><th>Séjour</th><th class="n">Net</th><th class="n">Versé</th><th>Statut</th><th></th></tr>
+  <?php if ($reservations === []): ?>
+    <p class="muted">Aucune réservation enregistrée.</p>
+  <?php else: ?>
+  <div class="table-scroll"><table>
+    <tr><th>N°</th><th>Bungalow</th><th>Client</th><th>Séjour</th><th class="n">Net</th><th class="n">Taxe sur place</th><th class="n">Acompte versé</th><th>Statut</th><th></th></tr>
     <?php foreach ($reservations as $r): ?>
       <tr class="<?= $r['statut'] === 'ANNULEE' ? 'annulee' : '' ?>">
         <td><?= $e($r['id']) ?></td><td><?= $e($r['bungalow']) ?></td><td><?= $e($r['nom_client']) ?></td>
         <td><?= $e($r['arrivee']) ?> → <?= $e($r['depart']) ?></td>
-        <td class="n"><?= $ar($r['net']) ?></td><td class="n"><?= $ar($r['verse']) ?></td>
-        <td><?= $e($r['statut']) ?><?= $r['statut'] === 'ANNULEE' ? ' (pénalité ' . $ar($r['penalite']) . ', remb. ' . $ar($r['remboursement']) . ')' : '' ?></td>
+        <td class="n"><?= $ar($r['net']) ?></td><td class="n"><?= $ar($r['taxe']) ?></td><td class="n"><?= $ar($r['verse']) ?></td>
+        <td><?= $e($r['statut']) ?><?php if ($r['statut'] === 'ANNULEE'): ?>
+          <span class="muted"> (pénalité <?= $ar($r['penalite']) ?>, remboursement <?= $ar($r['remboursement']) ?>, annulée le <?= $e($r['annulee_le']) ?>)</span>
+        <?php endif; ?></td>
         <td><?php if ($r['statut'] === 'CONFIRMEE'): ?>
           <form method="post" action="/annuler/<?= $e($r['id']) ?>"><input type="hidden" name="jour" value="<?= $e($jour) ?>"><button>Annuler</button></form>
         <?php endif; ?></td>
       </tr>
     <?php endforeach; ?>
-  </table>
+  </table></div>
+  <?php endif; ?>
   <p><small>Date du jour utilisée pour l'annulation : <?= $e($jour) ?> (modifiable dans le formulaire).</small></p>
 </section>
 </main>
