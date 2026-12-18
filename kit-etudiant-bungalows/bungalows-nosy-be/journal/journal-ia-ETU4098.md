@@ -25,6 +25,10 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 4 |13:50 |Gemini |signification hautesaison |gardée |aucune |jeu d'essai |e78eb92 |
 | 5 |14:30 |Gemini |logique remuse non cumulé |gardée |aucune |jeu d'essai |a53cade |
 | 6 |15:06 |Gemini |signification de DateTimeImmutable |gardée |aucune | | |
+<<<<<<< Updated upstream
+=======
+| 7 |15:20 |Gemini |Transction |gardée |aucune | | d2e86be|
+>>>>>>> Stashed changes
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
