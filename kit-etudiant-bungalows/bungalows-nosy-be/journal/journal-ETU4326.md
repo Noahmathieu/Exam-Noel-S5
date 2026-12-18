@@ -23,7 +23,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 |        18/12 - 13h42->15h02                  |     2   |          R5:Saison avec remise                                                                         |       c02824b         | |                                       |
 | 4 |        18/12 - 15h02->15h26                  |     2   |          R6:Weekend 20%                                                                |       c6c1f00         | |                                       |
 | 5 |        18/12 - 15h26->15h34                  |     2   |          R7:Sejour Minimale                                                                         |       46f02f6         | |                                       |
-
+| 6 |        18/12 - 15h34->15h58                  |     3   |          R13:Penalite d'annulation                                                                         |       4b965e6         | |       
+| 7 |        18/12 - 15h58->16h10                  |     3   |          R13:Penalite d'annulation                                                                         |       4b965e6         | |   
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
