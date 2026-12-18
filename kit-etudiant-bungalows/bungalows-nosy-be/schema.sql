@@ -37,4 +37,19 @@ CREATE TABLE reservation (
     annulee_le    TEXT,
     CHECK (depart > arrivee)
 );
+
+
+CREATE TABLE saison (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle TEXT NOT NULL,
+    pourcentage NUMERIC NOT NULL
+);
+
+CREATE TABLE periode_saison (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_saison INTEGER NOT NULL,
+    date_commence TEXT NOT NULL,
+    date_fin TEXT NOT NULL,
+    FOREIGN KEY (id_saison) REFERENCES saison(id)
+);
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
