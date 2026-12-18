@@ -22,6 +22,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 |14h30| ChatGPT | requete sql qui prend le pourcentage et le libelle a chaque date | Modifier | | | c6c1f00|
 | 2 | 14h 45 | ChatGpt | traitement de chaque jour depuis deux dates| Modifier | | | c6c1f00 |
 | 3 | 15h 04 | ChatGpt | Comment avoir seulement la partie entiere d'une division | Garder | | | c6c1f00|
+| 4 | 16h 10 | Codex | L' Affichage | Garder | | | c6c1f00|
 
 ## Bilan personnel (trois à cinq lignes)
 
@@ -31,5 +32,5 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
