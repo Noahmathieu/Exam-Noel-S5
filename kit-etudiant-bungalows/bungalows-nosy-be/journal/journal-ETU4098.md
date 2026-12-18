@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** HERINIAINA Fiorenantsoa Mitia
+**Numéro étudiant :** ETU4098
+**Binôme avec :** ANDRIANANTENAINA Noah (ETU4326)
 
 ## Mode d'emploi
 
@@ -18,7 +18,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
+| 1 |18/12  |1 |Disponibilité (R2) | | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
