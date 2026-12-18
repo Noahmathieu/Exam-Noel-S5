@@ -2,7 +2,8 @@
 $e = fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $ar = fn ($n) => number_format((int) $n, 0, ',', ' ') . ' Ar';
 $s = $saisie;
-?><!doctype html>
+?>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -23,7 +24,7 @@ $s = $saisie;
   th, td { border-bottom: 1px solid #e3e6ee; padding: 6px 8px; text-align: left; }
   td.n, th.n { text-align: right; }
   .ok { color: #2d6a00; } .erreur { color: #b00020; }
-  .annulee { color: #888; text-decoration: line-through; }
+  .annulee { color: #e32020;}
   details summary { cursor: pointer; }
 </style>
 </head>
@@ -31,9 +32,12 @@ $s = $saisie;
 <header><strong>Bungalows de Nosy Be</strong> <span>— simulateur de réservation</span></header>
 <main>
 
-<?php if ($message): ?>
-  <section class="<?= $e($message['type']) ?>"><?= $e($message['texte']) ?></section>
-<?php endif; ?>
+<?php if (!empty($message)):
+    foreach ($message as $error): ?>
+
+  <section class="annulee"><?= $error ?></section>
+<?php endforeach;
+endif; ?>
 
 <section>
   <h2>Demande de séjour</h2>

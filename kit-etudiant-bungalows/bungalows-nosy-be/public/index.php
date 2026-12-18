@@ -29,20 +29,43 @@ function page(array $extra = []): void
 }
 
 /** Lit les champs du formulaire de demande de séjour. */
-function demande(): array
+function demande(): void
 {
+    $erreurs = [];
     $d = Flight::request()->data;
-    return [
-        'id_bungalow' => (int) $d->id_bungalow,
-        'nom_client' => trim((string) $d->nom_client),
-        'email' => trim((string) $d->email),
-        'arrivee' => (string) $d->arrivee,
-        'depart' => (string) $d->depart,
-        'adultes' => (int) $d->adultes,
-        'enfants' => (int) $d->enfants,
-    ];
+    $date_arrive = (string) $d->arrivee;
+    $date_depart = (string) $d->depart;
+    if (!dateValide($date_arrive)){
+        $erreurs[] = "La date de l'arrive est incorrecte";
+    }
+    if (!dateValide($date_depart)){
+        $erreurs[] = "La date de depart est incorrecte";
+    }
+    if (jourDuFormulaire() > $date_arrive){
+        $erreurs[] = "La date d' arrive ne doit pas anterieur a la date de Jour simuler";
+    }
+    if ($date_arrive >= $date_depart){
+        $erreurs[] = "La date d'arrivee doit etre superieur a celle du depart";
+    }
+    page([
+        'saisie' => [
+            'id_bungalow' => (int) $d->id_bungalow,
+            'nom_client' => trim((string) $d->nom_client),
+            'email' => trim((string) $d->email),
+            'arrivee' => $date_arrive,
+            'depart' => $date_depart,
+            'adultes' => (int) $d->adultes,
+            'enfants' => (int) $d->enfants,
+        ],
+        'message' => $erreurs
+    ]);
 }
 
+function dateValide(string $date): bool
+{
+    $resp = DateTime::createFromFormat('!Y-m-d', $date);
+    return $resp !== false && $resp->format('Y-m-d') === $date;
+}
 /** Date du jour du formulaire (simulation). Par défaut : la vraie date du jour. */
 function jourDuFormulaire(): string
 {
@@ -50,8 +73,9 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
+
 Flight::route('GET /', fn () => page());
-Flight::route('POST /devis', fn () => page());
+Flight::route('POST /devis', fn () => demande());
 Flight::route('POST /reserver', fn () => page());
 Flight::route('POST /annuler/@id', fn () => page());
 
