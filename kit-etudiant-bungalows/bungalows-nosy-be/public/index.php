@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Bungalow;
 use Bungalows\Dates;
+use Bungalows\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -55,6 +56,14 @@ function demande(): void
     if ($date_arrive >= $date_depart){
         $erreurs[] = "La date d'arrivee doit etre superieur a celle du depart";
     }
+    $messageR2 = null;
+    if ($erreurs === []) {
+        $dispo = new Disponibilite(Base::ouvrir());
+        $messageR2 = $dispo->estDisponible((int)$d->id_bungalow, $date_arrive, $date_depart)
+            ? ['type' => 'ok', 'texte' => 'Bungalow disponible.']
+            : ['type' => 'erreur', 'texte' => 'Bungalow indisponible sur cette période.'];
+    }
+
     $capacity = Bungalow::checkCapacity($id_bungalow);
     $personneEnfants = (int)($enfants/2);
     $totalPersonne = $adultes + $personneEnfants;
@@ -76,7 +85,7 @@ function demande(): void
             'adultes' => (int) $d->adultes,
             'enfants' => (int) $d->enfants,
         ],
-        'message' => $erreurs
+        'message' => $messageR2 ?? $erreurs
     ]);
 }
 
