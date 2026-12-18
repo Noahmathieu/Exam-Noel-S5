@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Bungalow;
+use Bungalows\Dates;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -60,6 +61,10 @@ function demande(): void
 
     if ($totalPersonne > $capacity['capacite']){
         $erreurs[] = "Les nombres de personnes sont superieur au capacite maximale du Bungalow";
+    }
+    $nombreJourMax = 30;
+    if ((abs(Dates::ecartJours($date_arrive, $date_depart)) > $nombreJourMax) && $adultes === 0){
+        $erreurs[] = "Un séjour dure 30 nuits au plus. Il faut au moins un adulte";
     }
     page([
         'saisie' => [
