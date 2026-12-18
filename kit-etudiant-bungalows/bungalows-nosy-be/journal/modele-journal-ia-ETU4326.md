@@ -19,15 +19,15 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 |14h30| ChatGPT | requete sql qui prend le pourcentage et le libelle a chaque date | Modifier | | | c6c1f00|
+| 2 | 14h 45 | ChatGpt | traitement de chaque jour depuis deux dates| Modifier | | | c6c1f00 |
+| 3 | 15h 04 | ChatGpt | Comment avoir seulement la partie entiere d'une division | Garder | | | c6c1f00|
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+2. Une chose comprise grâce à elle :Fonctionnement de boucle qui traite les jours entre deux dates differents, devision qui prend juste la partie entiere
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :Tout
 
 ## Déclaration
 

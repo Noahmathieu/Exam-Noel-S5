@@ -79,25 +79,23 @@ function demande(): void
     $bungalow = Bungalow::getByid($id_bungalow);
 
     $prix = null;
-if ($erreurs === []) {
-    $prix = 0;
-    foreach (Dates::nuits($date_arrive, $date_depart) as $nuit) {
-        $saison = Bungalow::saisonPrix($nuit);
+    if ($erreurs === []) {
+        $prix = 0;
+        foreach (Dates::nuits($date_arrive, $date_depart) as $nuit) {
+            $saison = Bungalow::saisonPrix($nuit);
 
-        if ($saison === false) {
-            $erreurs[] = "Aucune saison trouvée pour la nuit du $nuit.";
-            $prix = null;
-            break;
+            if ($saison === false) {
+                $erreurs[] = "Aucune saison trouvée pour la nuit du $nuit.";
+                $prix = null;
+                break;
+            }
+            $jourSemaine = (int) Dates::lire($nuit)->format('N');
+            $pourcentageWeekend = ($jourSemaine === 5 || $jourSemaine === 6) ? 120 : 100;
+            $prixNuit = intdiv((int) $bungalow['prix_base']* (int) $saison['pourcentage']* $pourcentageWeekend+ 5000,10000);
+
+            $prix += $prixNuit;
         }
-
-        $prixNuit = intdiv(
-            (int) $bungalow['prix_base'] * (int) $saison['pourcentage'] + 50,
-            100
-        );
-
-        $prix += $prixNuit;
     }
-}
 
     page([
         'saisie' => [
