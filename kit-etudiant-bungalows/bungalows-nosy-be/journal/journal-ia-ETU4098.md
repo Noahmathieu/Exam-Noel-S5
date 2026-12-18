@@ -19,10 +19,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 |11h | Notebooklm||expliquer chevauchement R2 |gardée | | |
-| 2 |12h15 |Gemini | Validation requete|gardée | aucune|jeu d'essai | |
-| 3 | | | | | | | |
-
+| 1 |11h | Notebooklm||expliquer chevauchement R2 |gardée | |7f4f445 |
+| 2 |12h15 |Gemini | Validation requete|gardée | aucune|jeu d'essai |7f4f445 |
+| 3 |13:40 |Gemini |Fonction php arrondissement |gardée |aucune |jeu d'essai |827f9f9 |
+| 4 |13:50 |Gemini |signification hautesaison |gardée |aucune |jeu d'essai |e78eb92 |
+| 5 |14:30 |Gemini |logique remuse non cumulé |gardée |aucune |jeu d'essai |a53cade |
+| 6 |15:06 |Gemini |signification de DateTimeImmutable |gardée |aucune | | |
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :

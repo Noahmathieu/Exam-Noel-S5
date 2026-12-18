@@ -18,9 +18,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 |18/12  |1 |Disponibilité (R2) | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 |18/12  |1 |Disponibilité (R2) |7f4f445 |Ylang 2/0 : occupé| |
+| 2 |18/12 13:45 |2 |Remise de longue durée(R8) |827f9f9 | | |
+| 3 |18/12 14:14 |2 |Remise de fidélité(R9) |e78eb92 | | |
+| 4 |18/12 14:47 |2 |Les remises ne se cumulent pas(R10) |a53cade | | |
+| 5 |18/12 14:56 |2 |Taxe de séjour(R11) |b3599a1 | | |
+| 5 |18/12 14:56 |2 |Acompte(R12) | | | |
+
 
 ## Relectures croisées
 
