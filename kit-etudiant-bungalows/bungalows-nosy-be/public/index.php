@@ -75,6 +75,52 @@ function demande(): void
     if ((abs(Dates::ecartJours($date_arrive, $date_depart)) > $nombreJourMax) && $adultes === 0){
         $erreurs[] = "Un séjour dure 30 nuits au plus. Il faut au moins un adulte";
     }
+
+    $bungalow = Bungalow::getByid($id_bungalow);
+
+    $prix = null;
+$minimumNuits = 1;
+$nombreNuits = Dates::ecartJours($date_arrive, $date_depart);
+
+if ($erreurs === []) {
+    $prix = 0;
+    foreach (Dates::nuits($date_arrive, $date_depart) as $nuit) {
+        $saison = Bungalow::saisonPrix($nuit);
+
+        if ($saison === false) {
+            $erreurs[] = "Aucune saison trouvée pour la nuit du $nuit.";
+            $prix = null;
+            break;
+        }
+
+        $moisJour = substr($nuit, 5);
+        if ($moisJour >= '12-24' || $moisJour <= '01-01') {
+            $minimumNuits = max($minimumNuits, 5);
+        }
+        if ((int) $saison['pourcentage'] === 150) {
+            $minimumNuits = max($minimumNuits, 3);
+        }
+
+        $jourSemaine = (int) Dates::lire($nuit)->format('N');
+        $pourcentageWeekend = ($jourSemaine === 5 || $jourSemaine === 6) ? 120 : 100;
+
+        $prixNuit = intdiv(
+            (int) $bungalow['prix_base']
+            * (int) $saison['pourcentage']
+            * $pourcentageWeekend
+            + 5000,
+            10000
+        );
+
+        $prix += $prixNuit;
+    }
+
+    if ($prix !== null && $nombreNuits < $minimumNuits) {
+        $erreurs[] = "Ce séjour exige au minimum $minimumNuits nuits.";
+        $prix = null;
+    }
+}
+
     page([
         'saisie' => [
             'id_bungalow' => (int) $d->id_bungalow,
@@ -85,7 +131,8 @@ function demande(): void
             'adultes' => (int) $d->adultes,
             'enfants' => (int) $d->enfants,
         ],
-        'message' => $messageR2 ?? $erreurs
+        'message' => $messageR2 ?? $erreurs,
+        'prix_final' => $prix
     ]);
 }
 

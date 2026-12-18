@@ -25,6 +25,7 @@ $s = $saisie;
   td.n, th.n { text-align: right; }
   .ok { color: #2d6a00; } .erreur { color: #b00020; }
   .annulee { color: #e32020;}
+  .prix { color: #34e320;}
   details summary { cursor: pointer; }
 </style>
 </head>
@@ -40,6 +41,9 @@ $s = $saisie;
       <section class="erreur"><?= $e($error) ?></section>
     <?php endforeach; ?>
   <?php endif; ?>
+<?php endif; ?>
+<?php if (isset($prix_final)): ?>
+  <section class="prix">Prix final : <?= $ar($prix_final) ?> €</section>
 <?php endif; ?>
 
 <section>
