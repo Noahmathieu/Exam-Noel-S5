@@ -51,6 +51,10 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
+Flight::route('POST /devis', fn () => page());
+Flight::route('POST /reserver', fn () => page());
+Flight::route('POST /annuler/@id', fn () => page());
+
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
