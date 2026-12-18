@@ -12,6 +12,7 @@ use Bungalows\Fidelite;
 use Bungalows\Remise;
 use Bungalows\Tarif;
 use Bungalows\TaxeSejour;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -152,11 +153,41 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
+function annuler(int $id): void
+{
+    $db = Base::ouvrir();
+    $dateAnnulation = jourDuFormulaire();
 
+    $requete = $db->prepare('SELECT * FROM reservation WHERE id = :id');
+    $requete->execute([':id' => $id]);
+    $reservation = $requete->fetch();
+
+    if ($reservation === false) {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Reservation inconnue.']]);
+        return;
+    }
+
+    if ($reservation['statut'] === 'ANNULEE') {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Reservation deja annulee.']]);
+        return;
+    }
+
+    if ($dateAnnulation >= $reservation['depart']) {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Impossible : le sejour est deja termine.']]);
+        return;
+    }
+
+    $calcul = Annulation::calculer((int) $reservation['net'],(int) $reservation['verse'],$reservation['arrivee'],$dateAnnulation);
+
+    $penalite = $calcul['penalite'];
+    $remboursement = $calcul['remboursement'];
+    $resteDu = $calcul['reste_du'];
+}
+
+Flight::route('POST /annuler/@id', fn ($id) => annuler((int) $id));
 Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', fn () => demande());
 Flight::route('POST /reserver', fn () => page());
-Flight::route('POST /annuler/@id', fn () => page());
 Flight::route('POST /reserver', function () use ($pdo) {
     $data = Flight::request()->data;
     $bungalowId = (int) $data->bungalow_id;
