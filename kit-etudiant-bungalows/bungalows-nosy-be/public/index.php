@@ -79,23 +79,47 @@ function demande(): void
     $bungalow = Bungalow::getByid($id_bungalow);
 
     $prix = null;
-    if ($erreurs === []) {
-        $prix = 0;
-        foreach (Dates::nuits($date_arrive, $date_depart) as $nuit) {
-            $saison = Bungalow::saisonPrix($nuit);
+$minimumNuits = 1;
+$nombreNuits = Dates::ecartJours($date_arrive, $date_depart);
 
-            if ($saison === false) {
-                $erreurs[] = "Aucune saison trouvée pour la nuit du $nuit.";
-                $prix = null;
-                break;
-            }
-            $jourSemaine = (int) Dates::lire($nuit)->format('N');
-            $pourcentageWeekend = ($jourSemaine === 5 || $jourSemaine === 6) ? 120 : 100;
-            $prixNuit = intdiv((int) $bungalow['prix_base']* (int) $saison['pourcentage']* $pourcentageWeekend+ 5000,10000);
+if ($erreurs === []) {
+    $prix = 0;
+    foreach (Dates::nuits($date_arrive, $date_depart) as $nuit) {
+        $saison = Bungalow::saisonPrix($nuit);
 
-            $prix += $prixNuit;
+        if ($saison === false) {
+            $erreurs[] = "Aucune saison trouvée pour la nuit du $nuit.";
+            $prix = null;
+            break;
         }
+
+        $moisJour = substr($nuit, 5);
+        if ($moisJour >= '12-24' || $moisJour <= '01-01') {
+            $minimumNuits = max($minimumNuits, 5);
+        }
+        if ((int) $saison['pourcentage'] === 150) {
+            $minimumNuits = max($minimumNuits, 3);
+        }
+
+        $jourSemaine = (int) Dates::lire($nuit)->format('N');
+        $pourcentageWeekend = ($jourSemaine === 5 || $jourSemaine === 6) ? 120 : 100;
+
+        $prixNuit = intdiv(
+            (int) $bungalow['prix_base']
+            * (int) $saison['pourcentage']
+            * $pourcentageWeekend
+            + 5000,
+            10000
+        );
+
+        $prix += $prixNuit;
     }
+
+    if ($prix !== null && $nombreNuits < $minimumNuits) {
+        $erreurs[] = "Ce séjour exige au minimum $minimumNuits nuits.";
+        $prix = null;
+    }
+}
 
     page([
         'saisie' => [
